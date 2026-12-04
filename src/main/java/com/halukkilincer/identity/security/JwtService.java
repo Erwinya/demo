@@ -64,8 +64,12 @@ public class JwtService {
     }
 
     public long remainingMillis(String token) {
-        Date expiration = extractAllClaims(requireToken(token)).getExpiration();
-        return Math.max(0L, expiration.getTime() - System.currentTimeMillis());
+        try {
+            Date expiration = extractAllClaims(requireToken(token)).getExpiration();
+            return Math.max(0L, expiration.getTime() - System.currentTimeMillis());
+        } catch (JwtException | IllegalArgumentException ex) {
+            return 0L;
+        }
     }
 
     public boolean isTokenValid(String token, UserDetails userDetails) {
