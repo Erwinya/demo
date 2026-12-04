@@ -6,12 +6,13 @@ JWT-based identity and user management REST API built with Spring Boot 3, Postgr
 
 - User registration and login with **JWT** (Bearer tokens)
 - Password hashing with **BCrypt**
+- JWT helpers reject blank/tampered tokens, expose role claims, and report remaining TTL
 - Request validation with field-level messages (`VALIDATION_FAILED`) and username pattern checks
 - Centralized exception handling
 - OpenAPI / Swagger UI documentation
 - Docker Compose stack (PostgreSQL + application)
-- Unit and controller tests
-- GitHub Actions CI (`./mvnw test`)
+- Unit and controller tests (including dedicated `JwtService` coverage)
+- GitHub Actions CI (`./mvnw test`) on Ubuntu and Windows
 
 ## Tech stack
 
